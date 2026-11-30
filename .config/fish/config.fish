@@ -13,14 +13,7 @@ alias red 'gammastep'
 alias thispc 'cat /sys/devices/virtual/dmi/id/product_name'
 alias pape 'pkill hyprpaper; nohup hyprpaper >/dev/null 2>&1 &'
 alias p 'yazi'
-
-
-function waystart
-    pkill -x waybar 2>/dev/null
-    sleep 0.1
-    nohup waybar >/dev/null 2>&1 </dev/null &
-    disown
-end
+alias way 'pkill -x waybar; sleep 0.3; hyprctl dispatch "hl.dsp.exec_cmd(\"waybar\")"'
 
 function wallup
     pkill hyprpaper
