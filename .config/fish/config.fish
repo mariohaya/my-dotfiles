@@ -13,7 +13,16 @@ alias red 'gammastep'
 alias thispc 'cat /sys/devices/virtual/dmi/id/product_name'
 alias pape 'pkill hyprpaper; nohup hyprpaper >/dev/null 2>&1 &'
 alias p 'yazi'
-alias way 'pkill -x waybar; sleep 0.3; hyprctl dispatch "hl.dsp.exec_cmd(\"waybar\")"'
+
+alias reway 'pkill -x waybar; sleep 0.3; hyprctl dispatch "hl.dsp.exec_cmd(\"waybar\")"'
+
+function repaste
+    pkill -fx 'wl-paste --type (text|image) --watch cliphist store'
+    for type in text image
+        wl-paste --type $type --watch cliphist store &
+        disown $last_pid
+    end
+end
 
 function wallup
     pkill hyprpaper
