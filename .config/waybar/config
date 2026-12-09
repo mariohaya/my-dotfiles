@@ -98,13 +98,14 @@
         "tooltip-format-disconnected": "MPD (disconnected)"
     },
     "idle_inhibitor": {
-        "format": "{icon}",
-        "format-icons": {
-            "activated": "",
-            "deactivated": ""
-        }
+    "format": "{icon}",
+    "format-icons": {
+        "activated": "",
+        "deactivated": ""
     },
-    "tray": {
+    "tooltip-format-activated": "Idle inhibitor activated",
+    "tooltip-format-deactivated": "Idle inhibitor deactivated"
+    },    "tray": {
         "icon-size": 18,
         "spacing": 10
     },
@@ -214,15 +215,17 @@
         "on-click": "pavucontrol"
     },
     "custom/media": {
-	    "format": "<span font_family=\"Font Awesome 7 Free\" weight=\"900\"></span> {}",
-	    "exec": "playerctl metadata --format '{{artist}} - {{title}}' 2>/dev/null",
-	    "interval": 2,
-    "on-click": "playerctl play-pause",
-    "on-click-right": "playerctl next",
-    "on-scroll-up": "playerctl volume 0.05+",
-    "on-scroll-down": "playerctl volume 0.05-",
+    "format": "<span font_family=\"Font Awesome 7 Free\" weight=\"900\"></span> {}",
+    "exec": "playerctl -a metadata --format '{{status}} {{artist}} - {{title}}' 2>/dev/null | sed -n 's/^Playing //p' | head -n 1",
+    "interval": 2,
+    "hide-empty-text": true,
+    "escape": true,
+    "on-click": "p=$(playerctl -a status --format '{{status}} {{playerInstance}}' | sed -n 's/^Playing //p' | head -n 1); [ -n \"$p\" ] && playerctl -p \"$p\" play-pause",
+    "on-click-right": "p=$(playerctl -a status --format '{{status}} {{playerInstance}}' | sed -n 's/^Playing //p' | head -n 1); [ -n \"$p\" ] && playerctl -p \"$p\" next",
+    "on-scroll-up": "p=$(playerctl -a status --format '{{status}} {{playerInstance}}' | sed -n 's/^Playing //p' | head -n 1); [ -n \"$p\" ] && playerctl -p \"$p\" volume 0.05+",
+    "on-scroll-down": "p=$(playerctl -a status --format '{{status}} {{playerInstance}}' | sed -n 's/^Playing //p' | head -n 1); [ -n \"$p\" ] && playerctl -p \"$p\" volume 0.05-",
     "tooltip": true
-    },
+},
     "custom/power": {
         "format" : "⏻ ",
 		"tooltip": false,
