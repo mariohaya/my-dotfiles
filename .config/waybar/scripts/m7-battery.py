@@ -2,73 +2,94 @@
 
 import os
 import sys
-import fcntl
+import json
 import time
 from pathlib import Path
 
 DEBUG = "--debug" in sys.argv
 
+
 def log(message):
     if DEBUG:
         print(message, file=sys.stderr)
 
-for path in Path("/sys/class/hidraw").glob("hidraw*"):
-    try:
-        info = (path / "device/uevent").read_text().lower()
 
-        if not any(pid in info for pid in (
-            "00003434:0000d031",
-            "00003434:0000d030"
-        )):
-            continue
+def emit(battery=None):
+    text = "" if battery is None else str(battery)
+    print(json.dumps({"text": text}), flush=True)
 
-        dev = "/dev/" + path.name
-        log(f"Found receiver: {dev}")
 
-        desc = (path / "device/report_descriptor").read_bytes()
-
-        if bytes.fromhex("85 51") not in desc:
-            log("Skipping: no report 0x51")
-            continue
-
-        fd = os.open(dev, os.O_RDWR | os.O_NONBLOCK)
-
+def find_receiver():
+    for path in Path("/sys/class/hidraw").glob("hidraw*"):
         try:
-            for attempt in range(3):
-                try:
-                    request = bytearray(21)
-                    request[0] = 0x51
-                    request[1] = 0x06
+            info = (path / "device/uevent").read_text().lower()
 
-                    fcntl.ioctl(fd, 0xC0154806, request, True)
-                    time.sleep(1)
+            if not any(pid in info for pid in (
+                "00003434:0000d031",
+                "00003434:0000d030"
+            )):
+                continue
 
-                    response = bytearray(21)
-                    response[0] = 0x51
+            desc = (path / "device/report_descriptor").read_bytes()
 
-                    fcntl.ioctl(fd, 0xC0154807, response, True)
+            if bytes.fromhex("85 54") in desc:
+                return "/dev/" + path.name
 
-                    log(f"Attempt {attempt + 1}: {response.hex(' ')}")
-                    log(f"Linked: {bool(response[10] & 8)}")
-                    log(f"Battery: {response[11]}")
+        except OSError:
+            continue
 
-                    if (
-                        response[:2] == bytes.fromhex("51 06")
-                        and response[10] & 8
-                        and 0 <= response[11] <= 100
-                    ):
-                        print(response[11])
-                        raise SystemExit(0)
+    return None
 
-                except OSError as error:
-                    log(f"Attempt failed: {error}")
 
-        finally:
-            os.close(fd)
+def monitor(device):
+    fd = os.open(device, os.O_RDONLY)
 
-    except OSError as error:
-        log(f"Device error: {error}")
+    try:
+        log(f"Listening on {device}")
 
-log("No valid battery reading")
-raise SystemExit(1)
+        while True:
+            data = os.read(fd, 4096)
+
+            if not data:
+                return
+
+            if (
+                len(data) >= 8
+                and data[:3] == bytes.fromhex("54 e2 01")
+                and data[4] == 0
+                and data[6:8] in (
+                    bytes.fromhex("01 02"),
+                    bytes.fromhex("02 02")
+                )
+                and data[5] <= 100
+            ):
+                log(data.hex(" "))
+
+                if data[3] == 1:
+                    emit(data[5])
+                elif data[3] == 2:
+                    emit()
+
+    finally:
+        os.close(fd)
+
+
+emit()
+
+try:
+    while True:
+        device = find_receiver()
+
+        if device:
+            try:
+                monitor(device)
+            except OSError as error:
+                log(str(error))
+
+            emit()
+
+        time.sleep(2)
+
+except KeyboardInterrupt:
+    pass
 
