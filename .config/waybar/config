@@ -168,7 +168,8 @@
     "custom/mouse": {
     "exec": "/usr/bin/python $HOME/.config/waybar/scripts/m7-battery.py",
     "format": "{}% 󰍽",
-    "interval": 5,
+    "return-type": "json",
+    "restart-interval": 5,
     "hide-empty-text": true,
     "tooltip": false
 },
