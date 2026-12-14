@@ -40,9 +40,25 @@ window#waybar {
 #battery.bat2 {padding: 0 2px; margin: 0 2px; color: #e0e2e8;}
 #tray {padding: 0 2px; margin: 0 3px; color: #e0e2e8;}
 #clock {padding: 0 2px; margin: 0 3px; color: #e0e2e8;}
+#clock:hover {color: #5DA9E9;}
 #custom-media {color: #e0e2e8; margin: 0 2px;}
 #custom-mouse {
     padding: 0 2px;
-    margin: 0 4px;
+    margin: 0 3px;
+    color: #e0e2e8;
+}
+tooltip {
+    background-color: #17191e;
+    border: 1px solid #343740;
+    border-radius: 12px;
+}
+
+tooltip label {
+    padding: 14px;
+    color: #e0e2e8;
+}
+#upower.keyboard {
+    padding: 0 2px;
+    margin: 0 3px;
     color: #e0e2e8;
 }
