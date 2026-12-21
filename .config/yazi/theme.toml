@@ -222,6 +222,7 @@ rules = [
   { url = "*.toml", fg = "#00ffff" },
   { url = "*.rasi", fg = "#00ffff" },
   { url = "*.exe", bold = true, fg = "white", bg = "#ff0000" },
+  { url = "*.torrent", bold = true, fg = "white", bg = "#2F67BA" },
 
   # Bash
   { url = "*.bashrc", fg = "#ff0000" },
