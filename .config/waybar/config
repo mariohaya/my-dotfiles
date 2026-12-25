@@ -6,6 +6,9 @@
         // "output": "HDMI-A-1",
         "position": "top", // Waybar position (top|bottom|left|right)
         "height": 30, // Waybar height (to be removed for auto height)
+	"fixed-center": false,
+	"no-center": true,
+	"expand-right": true,
         // "width": 1280, // Waybar width
         "spacing": 4, // Gaps between modules (4px)
         // Choose the order of the modules
@@ -232,17 +235,18 @@
             "on-click": "pavucontrol"
         },
         "custom/media": {
-        "format": "<span font_family=\"Font Awesome 7 Free\" weight=\"900\"></span> {}",
-        "exec": "playerctl -a metadata --format '{{status}} {{artist}} - {{title}}' 2>/dev/null | sed -n 's/^Playing //p' | head -n 1",
-        "interval": 2,
-        "hide-empty-text": true,
-        "escape": true,
-        "on-click": "p=$(playerctl -a status --format '{{status}} {{playerInstance}}' | sed -n 's/^Playing //p' | head -n 1); [ -n \"$p\" ] && playerctl -p \"$p\" play-pause",
-        "on-click-right": "p=$(playerctl -a status --format '{{status}} {{playerInstance}}' | sed -n 's/^Playing //p' | head -n 1); [ -n \"$p\" ] && playerctl -p \"$p\" next",
-        "on-scroll-up": "p=$(playerctl -a status --format '{{status}} {{playerInstance}}' | sed -n 's/^Playing //p' | head -n 1); [ -n \"$p\" ] && playerctl -p \"$p\" volume 0.05+",
-        "on-scroll-down": "p=$(playerctl -a status --format '{{status}} {{playerInstance}}' | sed -n 's/^Playing //p' | head -n 1); [ -n \"$p\" ] && playerctl -p \"$p\" volume 0.05-",
-        "tooltip": true
-    },
+    "format": "<span font_family=\"Font Awesome 7 Free\" weight=\"900\"></span> {}",
+    "exec": "line=$(playerctl -a metadata --format '{{status}} {{artist}} - {{title}}' 2>/dev/null | awk '/^Playing / {print; found=1; exit} /^Paused / && !p {p=$0} END {if (!found && p) print p}'); f=\"$XDG_RUNTIME_DIR/waybar-media-${WAYBAR_OUTPUT_NAME:-default}.paused\"; case \"${line%% *}\" in Playing) [ ! -e \"$f\" ] || rm -f \"$f\"; state=playing ;; Paused) now=$(date +%s); since=$(cat \"$f\" 2>/dev/null); case \"$since\" in ''|*[!0-9]*) since=$now; printf '%s\\n' \"$since\" > \"$f\" ;; esac; [ \"$((now - since))\" -ge 180 ] && exit 0; state=paused ;; *) [ ! -e \"$f\" ] || rm -f \"$f\"; exit 0 ;; esac; title=${line#* }; printf '%s\\n%s\\n%s\\n' \"$title\" \"$title\" \"$state\"",
+    "interval": 1,
+    "hide-empty-text": true,
+    "escape": true,
+    "on-click": "p=$(playerctl -a status --format '{{status}} {{playerInstance}}' | awk '$1==\"Playing\" {print $2; found=1; exit} $1==\"Paused\" && !p {p=$2} END {if (!found && p) print p}'); [ -n \"$p\" ] && playerctl -p \"$p\" play-pause",
+    "on-click-right": "p=$(playerctl -a status --format '{{status}} {{playerInstance}}' | sed -n 's/^Playing //p' | head -n 1); [ -n \"$p\" ] && playerctl -p \"$p\" next",
+    "on-scroll-up": "p=$(playerctl -a status --format '{{status}} {{playerInstance}}' | sed -n 's/^Playing //p' | head -n 1); [ -n \"$p\" ] && playerctl -p \"$p\" volume 0.05+",
+    "on-scroll-down": "p=$(playerctl -a status --format '{{status}} {{playerInstance}}' | sed -n 's/^Playing //p' | head -n 1); [ -n \"$p\" ] && playerctl -p \"$p\" volume 0.05-",
+    "tooltip": true,
+    "max-length": 100,
+},
         "custom/power": {
             "format" : "⏻ ",
     		"tooltip": false,
@@ -261,7 +265,9 @@
         "layer": "top", // Waybar at top layer
         // "output": "HDMI-A-1",
         "position": "top", // Waybar position (top|bottom|left|right)
-        "height": 30, // Waybar height (to be removed for auto height)
+	"fixed-center": false,
+	"no-center": true,
+	"expand-right": true,"height": 30, // Waybar height (to be removed for auto height)
         // "width": 1280, // Waybar width
         "spacing": 4, // Gaps between modules (4px)
         // Choose the order of the modules
@@ -487,17 +493,18 @@
             "on-click": "pavucontrol"
         },
         "custom/media": {
-        "format": "<span font_family=\"Font Awesome 7 Free\" weight=\"900\"></span> {}",
-        "exec": "playerctl -a metadata --format '{{status}} {{artist}} - {{title}}' 2>/dev/null | sed -n 's/^Playing //p' | head -n 1",
-        "interval": 2,
-        "hide-empty-text": true,
-        "escape": true,
-        "on-click": "p=$(playerctl -a status --format '{{status}} {{playerInstance}}' | sed -n 's/^Playing //p' | head -n 1); [ -n \"$p\" ] && playerctl -p \"$p\" play-pause",
-        "on-click-right": "p=$(playerctl -a status --format '{{status}} {{playerInstance}}' | sed -n 's/^Playing //p' | head -n 1); [ -n \"$p\" ] && playerctl -p \"$p\" next",
-        "on-scroll-up": "p=$(playerctl -a status --format '{{status}} {{playerInstance}}' | sed -n 's/^Playing //p' | head -n 1); [ -n \"$p\" ] && playerctl -p \"$p\" volume 0.05+",
-        "on-scroll-down": "p=$(playerctl -a status --format '{{status}} {{playerInstance}}' | sed -n 's/^Playing //p' | head -n 1); [ -n \"$p\" ] && playerctl -p \"$p\" volume 0.05-",
-        "tooltip": true
-    },
+    "format": "<span font_family=\"Font Awesome 7 Free\" weight=\"900\"></span> {}",
+	"exec": "line=$(playerctl -a metadata --format '{{status}} {{artist}} - {{title}}' 2>/dev/null | awk '/^Playing / {print; found=1; exit} /^Paused / && !p {p=$0} END {if (!found && p) print p}'); f=\"$XDG_RUNTIME_DIR/waybar-media-${WAYBAR_OUTPUT_NAME:-default}.paused\"; case \"${line%% *}\" in Playing) [ ! -e \"$f\" ] || rm -f \"$f\"; state=playing ;; Paused) now=$(date +%s); since=$(cat \"$f\" 2>/dev/null); case \"$since\" in ''|*[!0-9]*) since=$now; printf '%s\\n' \"$since\" > \"$f\" ;; esac; [ \"$((now - since))\" -ge 180 ] && exit 0; state=paused ;; *) [ ! -e \"$f\" ] || rm -f \"$f\"; exit 0 ;; esac; title=${line#* }; printf '%s\\n%s\\n%s\\n' \"$title\" \"$title\" \"$state\"",
+	"interval": 1,
+	"hide-empty-text": true,
+    "escape": true,
+    "on-click": "p=$(playerctl -a status --format '{{status}} {{playerInstance}}' | awk '$1==\"Playing\" {print $2; found=1; exit} $1==\"Paused\" && !p {p=$2} END {if (!found && p) print p}'); [ -n \"$p\" ] && playerctl -p \"$p\" play-pause",
+    "on-click-right": "p=$(playerctl -a status --format '{{status}} {{playerInstance}}' | sed -n 's/^Playing //p' | head -n 1); [ -n \"$p\" ] && playerctl -p \"$p\" next",
+    "on-scroll-up": "p=$(playerctl -a status --format '{{status}} {{playerInstance}}' | sed -n 's/^Playing //p' | head -n 1); [ -n \"$p\" ] && playerctl -p \"$p\" volume 0.05+",
+    "on-scroll-down": "p=$(playerctl -a status --format '{{status}} {{playerInstance}}' | sed -n 's/^Playing //p' | head -n 1); [ -n \"$p\" ] && playerctl -p \"$p\" volume 0.05-",
+    "tooltip": true,
+    "max-length": 100
+},
         "custom/power": {
             "format" : "⏻ ",
     		"tooltip": false,
