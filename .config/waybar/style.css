@@ -41,7 +41,39 @@ window#waybar {
 #tray {padding: 0 2px; margin: 0 3px; color: #e0e2e8;}
 #clock {padding: 0 2px; margin: 0 3px; color: #e0e2e8;}
 #clock:hover {color: #5DA9E9;}
-#custom-media {color: #e0e2e8; margin: 0 2px;}
+/* Playing   ──▂▅▃▆▂──  →  ─▄▂▆▃▁─  →  ───▂▆▃▂▄───  →  ─▁▃▅▃▂─ */
+@keyframes media_pulse {
+    25% { background-size: 2px 4px, 2px 2px, 2px 6px, 2px 3px, 2px 1px, 65% 1px; }
+    50% { background-size: 2px 2px, 2px 6px, 2px 3px, 2px 2px, 2px 4px, 100% 1px; }
+    75% { background-size: 2px 1px, 2px 3px, 2px 5px, 2px 3px, 2px 2px, 45% 1px; }
+}
+
+#custom-media {
+    margin: 0 2px;
+    color: #e0e2e8;
+    transition: opacity 0.4s ease;
+}
+
+#custom-media.playing {
+    opacity: 1;
+    background:
+        image(#5DA9E9) calc(50% - 8px) bottom,
+        image(#65B6D5) calc(50% - 4px) bottom,
+        image(#86E0D0) center bottom,
+        image(#65B6D5) calc(50% + 4px) bottom,
+        image(#5DA9E9) calc(50% + 8px) bottom,
+        linear-gradient(90deg, transparent, alpha(#5DA9E9, 0.6), transparent) center bottom;
+    background-repeat: no-repeat;
+    background-size: 2px 2px, 2px 5px, 2px 3px, 2px 6px, 2px 2px, 85% 1px;
+    animation: media_pulse 1.6s steps(24) infinite;
+}
+
+#custom-media.paused {
+    opacity: 0.4;
+    background-image: none;
+    animation: none;
+}
+
 #custom-mouse {
     padding: 0 2px;
     margin: 0 3px;
