@@ -13,6 +13,7 @@ alias red 'gammastep'
 alias thispc 'cat /sys/devices/virtual/dmi/id/product_name'
 alias pape 'pkill hyprpaper; nohup hyprpaper >/dev/null 2>&1 &'
 alias p 'yazi'
+alias unlockhdd='sudo cryptsetup open /dev/disk/by-uuid/01170fe6-3056-4d54-b74a-7e07ce29039f mydrive && sudo mount /home/mario/MyDrive'
 
 alias reway 'pkill -x waybar; sleep 0.3; hyprctl dispatch "hl.dsp.exec_cmd(\"waybar\")"'
 
