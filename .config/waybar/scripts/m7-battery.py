@@ -15,7 +15,10 @@ def log(message):
 
 
 def emit(battery=None):
-    text = "" if battery is None else str(battery)
+    text = ""
+    if battery is not None:
+        icon = "󰍾" if battery < 30 else "󱕑" if battery > 80 else "󰍽"
+        text = f"{battery}% {icon}"
     print(json.dumps({"text": text}), flush=True)
 
 
