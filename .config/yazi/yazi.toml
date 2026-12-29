@@ -1,0 +1,9 @@
+[opener]
+foliate = [
+    { run = 'GDK_BACKEND=x11 foliate %s', orphan = true, desc = "Foliate (X11)" },
+]
+
+[open]
+prepend_rules = [
+    { url = "*.epub", use = "foliate" },
+]
