@@ -34,6 +34,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("nm-applet --indicator")
     hl.exec_cmd("gammastep")
     hl.exec_cmd("hyprpaper")
+    hl.exec_cmd("dunst")
 
     -- Clipboard history for text and images
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
