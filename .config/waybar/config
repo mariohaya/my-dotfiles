@@ -146,8 +146,11 @@
         },
 
         "memory": {
-            "format": "{}% "
-        },
+    "format": "{}% ",
+    "states": {
+        "critical": 90
+    }
+},
         "temperature": {
             // "thermal-zone": 2,
             // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
