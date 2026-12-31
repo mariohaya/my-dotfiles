@@ -1,6 +1,6 @@
 [global]
 font = Adawita Sans 11
-transparency = 5
+transparency = 0
 frame_color = "#4c566a"         # nord3
 separator_color = frame
 padding = 8
@@ -13,19 +13,20 @@ line_height = 0
 timeout = 10
 
 [urgency_low]
-background = "#2e344080"
+background = "#2e3440F2"
 foreground = "#8fbcbb"          # nord7 (cool cyan, slightly bright)
 frame_color = "#00ffe0"         # neon cyan
 timeout = 5
 
 [urgency_normal]
-background = "#3b425280"
+background = "#3b4252F2"
 foreground = "#a3be8c"          # nord14 (soft green)
 frame_color = "#00ff6f"         # neon green
 timeout = 5
 
 [urgency_critical]
-background = "#bf616a80"
+background = "#bf616aF2"
 foreground = "#ffcb6b"          # neon gold
 frame_color = "#ff3c6d"         # neon red-pink
 timeout = 10
+
