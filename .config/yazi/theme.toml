@@ -214,6 +214,7 @@ rules = [
   { url = "*.lhs", fg = "#af5faf" },
   { url = "*.blend", fg = "#ff8700" },
   { url = "*.list", fg = "#ffaf00" },
+  { url = "**/mpv.conf", fg = "#691F69" },
   { url = "*.conf", fg = "#afff00" },
   { url = "*.enc", fg = "#000000" },
   { url = "*.nvim", fg = "#5fd787" },
@@ -264,5 +265,5 @@ rules = [
 
   # Generic directory and file fallbacks, as in lf
   { url = "*/", bold = true, fg = "blue" },  # directory
-  { url = "*", fg = "reset" },  # regular file/default
+  { url = "*", fg = "#e0e2e8" },
 ]
