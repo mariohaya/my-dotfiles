@@ -4,7 +4,6 @@
 
 window#waybar {
 	background: transparent;
-
 }
 
 #workspaces button {
@@ -32,9 +31,34 @@ window#waybar {
 #power-profiles-daemon {padding: 0 2px; margin: 0 4px; color: #e0e2e8;}
 #cpu {padding: 0 2px; margin: 0 4px; color: #e0e2e8;}
 #nm-applet {padding: 0 2px; margin: 0 2px; color: #e0e2e8;}
-#memory {padding: 0 2px; margin: 0 4px; color: #e0e2e8;}
-#temperature {padding: 0 0px; margin: 0 4px; color: #e0e2e8;}
-#backlight {padding: 0 2px; margin: 0 2px; color: #e0e2e8;}
+#memory {
+    padding: 0 2px;
+    margin: 0 4px;
+    color: #e0e2e8;
+}
+
+#temperature {
+    padding: 0;
+    margin: 0 4px;
+    color: #e0e2e8;
+}
+
+#memory,
+#temperature {
+    border-radius: 8px;
+    transition: color 0.3s ease,
+                background-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+#memory.critical,
+#temperature.critical {
+    padding: 0 20px 0 15px;
+    margin: 0;
+    color: #ff5555;
+    background-color: rgba(255, 85, 85, 0.12);
+    box-shadow: inset 0 0 0 1px #ff5555;
+}#backlight {padding: 0 2px; margin: 0 2px; color: #e0e2e8;}
 #keyboard-state {padding: 0 2px; margin: 0 4px; color: #e0e2e8;}
 #battery {padding: 0 2px; margin: 0 4px; color: #e0e2e8;}
 #battery.bat2 {padding: 0 2px; margin: 0 2px; color: #e0e2e8;}
